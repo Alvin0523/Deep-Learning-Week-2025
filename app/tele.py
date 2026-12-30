@@ -1,8 +1,9 @@
+import os
 import requests
 
 # Telegram Bot API Info
-TELEGRAM_BOT_TOKEN = "7520926677:AAHEkX-QJ6yBaP57lgWzgonNAdSN1Z209qQ"
-TELEGRAM_CHAT_ID = "-1002386406118"  # Group ID
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")  # Group ID
 MESSAGE_THREAD_ID = 2  # Topic ID (Notification Thread)
 
 def send_telegram_alert(someone, message_text):
