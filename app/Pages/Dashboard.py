@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import altair as alt
 import requests
@@ -5,9 +6,9 @@ import datetime
 import pandas as pd
 
 # ==========================================================================
-# 1) CONFIG - Hardcoded token for demonstration
+# 1) CONFIG - token read from an environment variable
 # ==========================================================================
-ACCESS_TOKEN = " eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyM1EzNlEiLCJzdWIiOiJDR1hNODQiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJlY2cgcnNldCByaXJuIHJveHkgcm51dCBycHJvIHJzbGUgcmNmIHJhY3QgcnJlcyBybG9jIHJ3ZWkgcmhyIHJ0ZW0iLCJleHAiOjE3NDA4ODg4NzUsImlhdCI6MTc0MDg2MDA3NX0.4aSxoplznL1SnEPVBkDfP_DMUwxjOUoa4pwME4aS_RQ"
+ACCESS_TOKEN = os.environ.get("FITBIT_ACCESS_TOKEN", "")
 
 # ==========================================================================
 # 2) FETCH FUNCTIONS

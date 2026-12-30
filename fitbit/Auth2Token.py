@@ -1,13 +1,14 @@
 import base64
+import os
 import requests
 
 # DO NOT DELETE WE NEED TO BOOTSTRAP THE SERVER TO RUN
 
 # Replace with your actual values
-CLIENT_ID = '23Q36Q'
-CLIENT_SECRET = '9f204f546d248fb638926af97aaf0993'
+CLIENT_ID = os.environ["FITBIT_CLIENT_ID"]
+CLIENT_SECRET = os.environ["FITBIT_CLIENT_SECRET"]
 REDIRECT_URI = 'https://427d-155-69-193-63.ngrok-free.app'
-authorization_code = 'a47976870156a0a3960e6a46938fd2b2215f2fd7'
+authorization_code = os.environ["FITBIT_AUTH_CODE"]
 
 token_url = 'https://api.fitbit.com/oauth2/token'
 

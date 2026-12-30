@@ -1,10 +1,11 @@
+import os
 from twilio.rest import Client
 
-# Twilio credentials (replace with your actual credentials)
-ACCOUNT_SID = "ACce77df918517a6175650111a989d81c2"
-AUTH_TOKEN = "a463ba3cdca665fd488df4f2b5170f99"
-TWILIO_PHONE_NUMBER = "+17177947365"  # Example: "+14155238886"
-TO_PHONE_NUMBER = "+6588252349"  # Singapore number with +65 prefix
+# Twilio credentials, read from environment variables
+ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID", "")
+AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")
+TWILIO_PHONE_NUMBER = os.environ.get("TWILIO_PHONE_NUMBER", "")  # Example: "+14155238886"
+TO_PHONE_NUMBER = os.environ.get("ALERT_PHONE_NUMBER", "")  # Singapore number with +65 prefix
 
 def emergency(message="🚨 Emergency Alert: Immediate assistance needed!"):
     """
